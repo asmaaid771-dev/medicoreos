@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediCoreOS - Login</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="auth-wrap">
+    <div class="auth-card">
+      <div class="brand">
+        <div class="logo">M</div>
+        <div>
+          <div data-i18n="app_name">MediCoreOS</div>
+          <div class="muted" style="font-size:11px" data-i18n="tagline">Hospital Management System</div>
+        </div>
+      </div>
+      <h1 data-i18n="login">Login</h1>
+      
+      <form id="loginForm">
+        <div class="field">
+          <label data-i18n="email">Email</label>
+          <input name="email" type="email" required value="admin@medicore.io" />
+        </div>
+        <div class="field">
+          <label data-i18n="password">Password</label>
+          <input name="password" type="password" required value="admin123" />
+        </div>
+        <button class="btn btn-primary" style="width:100%" data-i18n="login" type="submit">Login</button>
+      </form>
+      <p class="muted" style="margin-top:16px;text-align:center">
+        <span data-i18n="no_account">No account?</span>
+        <a href="/register.html" data-i18n="register">Register</a>
+      </p>
+      <div style="display:flex;gap:8px;justify-content:center;margin-top:12px">
+        <select id="langSel">
+          <option value="en">English</option>
+          <option value="fr">Français</option>
+          <option value="ar">العربية</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="/js/i18n.js"></script>
+  <script src="/js/api.js"></script>
+  <script>
+    const langSel = document.getElementById("langSel");
+    langSel.value = getLang();
+    langSel.addEventListener("change", () => setLang(langSel.value));
+    applyTranslations();
+
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(e.target).entries());
+      try {
+        const res = await api("/auth/login", { method: "POST", body: JSON.stringify(data) });
+        setAuth(res.token, res.user);
+        location.href = "/" + res.user.role + ".html";
+      } catch (err) {
+        toast(err.message);
+      }
+    });
+  </script>
+</body>
+</html>

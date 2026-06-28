@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediCoreOS - Admin</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="brand"><div class="logo">M</div><span data-i18n="app_name">MediCoreOS</span></div>
+    <div class="nav-actions">
+      <select id="langSel">
+        <option value="en">EN</option><option value="fr">FR</option><option value="ar">AR</option>
+      </select>
+      <button class="btn" id="themeBtn">☾</button>
+      <span class="muted" id="hello"></span>
+      <button class="btn btn-danger" id="logoutBtn" data-i18n="logout">Logout</button>
+    </div>
+  </nav>
+  <div class="layout">
+    <aside class="sidebar">
+      <h4 data-i18n="dashboard">Dashboard</h4>
+      <div class="nav-link active" data-tab="overview"><span data-i18n="overview">Overview</span></div>
+      <div class="nav-link" data-tab="doctors"><span data-i18n="doctors">Doctors</span></div>
+      <div class="nav-link" data-tab="patients"><span data-i18n="patients">Patients</span></div>
+      <div class="nav-link" data-tab="appointments"><span data-i18n="appointments">Appointments</span></div>
+      <div class="nav-link" data-tab="settings"><span data-i18n="settings">Settings</span></div>
+    </aside>
+    <main class="main" id="main"></main>
+  </div>
+  <script src="/js/i18n.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>
